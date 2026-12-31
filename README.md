@@ -67,6 +67,26 @@ Enrolling the key means Secure Boot accepts every module signed with it. The pri
 
 DKMS rebuilds the module after kernel updates.
 
+## Test
+
+The test program checks whether touches really arrive, not only whether the driver is loaded. Run it in a terminal on the laptop and follow the instructions on the screen:
+
+```bash
+sudo bash tests/test.sh all
+```
+
+| Test | What it does |
+|---|---|
+| `touch` | Checks that touches arrive (default) |
+| `coldstart` | Switches the touchscreen power off and on three times, like after booting |
+| `wake` | Suspends twice, you wake the laptop by touch |
+| `suspend` | Suspends once, the laptop wakes up by itself |
+| `all` | All of the above, about two minutes |
+
+Save your work first. The laptop suspends several times, and the touchscreen stops working for a moment in between. If the laptop does not wake up, press the power button briefly. `coldstart` builds a small helper module and, with Secure Boot, signs it with the key created by `install.sh`. All settings are restored at the end.
+
+`RESULT: 0 failed` means that everything works. If something fails, please open an issue with the output of the test and of `bash check.sh`.
+
 ## Uninstall
 
 ```bash
@@ -86,6 +106,8 @@ Der Touchscreen (Goodix `GXTP7385`) bekommt unter Linux nach dem Booten keinen S
 2. Installieren: `sudo bash install.sh`
 3. Bei aktivem Secure Boot ein Einmal-Passwort festlegen (am besten ohne y und z, da im Menü oft die US-Tastatur gilt) und auf `DONE` warten.
 4. Neu starten und im blauen Menü **Enroll MOK → Continue → Yes → Passwort → Reboot** wählen. Nicht „Continue boot“, sonst wird die Anmeldung verworfen.
+
+Testen: `sudo bash tests/test.sh all` und den Anweisungen im Terminal folgen. Vorher offene Arbeiten speichern, denn der Laptop geht mehrmals in den Standby. `RESULT: 0 failed` heißt, dass alles funktioniert. Nur kurz prüfen, ob Berührungen ankommen: `sudo bash tests/test.sh touch`
 
 Entfernen: `sudo bash uninstall.sh`
 
